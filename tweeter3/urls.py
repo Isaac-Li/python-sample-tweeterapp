@@ -1,9 +1,8 @@
 """
 tweeter3 URL Configuration
 """
-from django.conf.urls import include, url
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path  # 替换旧的url导入为re_path
 from rest_framework import routers
 
 from tweeter import views
@@ -16,11 +15,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/current/', views.current_user, name='current'),
     path('accounts/signup/', views.create_user, name='signup'),
-    path('accounts/',include('django.contrib.auth.urls')),
-    url(r'^api/', include(router.urls)),
-    url(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework')),
-    url(r'^.*/$', views.index, name='index'),
-    url(r'^$', views.index, name='index'),
-    #configure a new url mapping for frontend.
+    path('accounts/', include('django.contrib.auth.urls')),
+    re_path(r'^api/', include(router.urls)),  # 将url替换为re_path
+    re_path(r'^api-auth/', include('rest_framework.urls', namespace='rest_framework')),  # 将url替换为re_path
+    re_path(r'^.*/$', views.index, name='index'),  # 将url替换为re_path
+    re_path(r'^$', views.index, name='index'),  # 将url替换为re_path
+    # configure a new url mapping for frontend.
     # path('', include('frontend.urls'))
 ]
