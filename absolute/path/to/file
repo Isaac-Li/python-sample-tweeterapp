@@ -1,0 +1,9 @@
+# ... existing code ...
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    # Disable whitenoise for demo
+    # 'whitenoise.middleware.WhiteNoiseMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    # ... existing code ...
+]
+# ... existing code ...
